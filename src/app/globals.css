@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-black: #080808;
+  --color-brand-dark: #111111;
+  --color-brand-surface: #1c1c1c;
+  --color-brand-border: #2a2a2a;
+  --color-brand-orange: #f97316;
+  --color-brand-amber: #fbbf24;
+  --color-brand-silver: #94a3b8;
+  --color-brand-white: #f5f5f5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #080808;
+  --foreground: #f5f5f5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #080808;
+  color: #f5f5f5;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #111;
+}
+::-webkit-scrollbar-thumb {
+  background: #f97316;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ea6b10;
+}
+
+.hero-bg {
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(249, 115, 22, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(249, 115, 22, 0.06) 0%, transparent 50%),
+    #080808;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.metal-gradient-1 {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 40%, #1a1a1a 70%, #111 100%);
+}
+.metal-gradient-2 {
+  background: linear-gradient(135deg, #0d1117 0%, #1e2a3a 50%, #0d1117 100%);
+}
+.metal-gradient-3 {
+  background: linear-gradient(135deg, #1a1008 0%, #2d1f0d 50%, #1a1008 100%);
+}
+.metal-gradient-4 {
+  background: linear-gradient(135deg, #0a0f0a 0%, #1a2a1a 50%, #0a0f0a 100%);
+}
+
+.orange-glow {
+  box-shadow: 0 0 30px rgba(249, 115, 22, 0.3);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: #25d366;
+  animation: pulse-ring 2s ease-out infinite;
+}
